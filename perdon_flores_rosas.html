@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090611">
+<title>Para ti ♡</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    color: #fff2fb; background: radial-gradient(ellipse at 50% 35%, #21112b 0%, #090611 58%, #030207 100%);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #stars, #glow { position: fixed; inset: 0; pointer-events: none; }
+  #stars { z-index: 0; }
+  .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; opacity: .7; animation: twinkle 3s infinite ease-in-out; }
+  @keyframes twinkle { 0%,100% { opacity:.15; transform:scale(.7) } 50% { opacity: .95; transform:scale(1.5) } }
+  main { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 20px; text-align: center; }
+  .intro { width: min(720px, 100%); animation: appear 1.5s ease both; }
+  h1 { margin: 0 auto 25px; color: #ff8ecb; font-size: clamp(2rem, 8vw, 4.3rem); letter-spacing: .08em; line-height: 1.25; text-shadow: 0 0 8px #ff4fae, 0 0 24px #e72d9a, 0 0 42px #9b287e; }
+  .small { color: #ffd2e9; font-size: clamp(1.2rem, 4vw, 1.8rem); letter-spacing: .12em; text-shadow: 0 0 14px #ff6ebc; margin: 25px 0; }
+  .lead { color: #fff0f8; font-size: clamp(1.1rem, 3.5vw, 1.55rem); line-height: 1.6; text-shadow: 0 0 12px #f8c6e4; margin: 32px auto; max-width: 560px; }
+  button { cursor: pointer; border: 2px solid #e94ba7; border-radius: 12px; padding: 17px 34px; margin-top: 18px; background: rgba(28, 5, 31, .65); color: #ff8ed0; font: bold 1.05rem Georgia, serif; letter-spacing: .16em; box-shadow: 0 0 12px #e52d9a, inset 0 0 12px #a51c79; transition: .25s; }
+  button:hover { transform: translateY(-3px); background: #45113d; box-shadow: 0 0 25px #ff55b6; }
+  #gift { display: none; width: min(850px, 100%); padding-top: 30px; animation: appear 1.4s ease both; }
+  #gift.show { display: block; }
+  .message { max-width: 680px; margin: 0 auto 25px; color: #ff9acb; font-size: clamp(1.45rem, 5vw, 2.35rem); line-height: 1.65; text-shadow: 0 0 10px #f44ca7, 0 0 25px #9b1d69; }
+  .heart { font-size: 3rem; filter: drop-shadow(0 0 14px #ff3d9f); animation: heartbeat 1.5s infinite; margin: 5px 0 25px; }
+  @keyframes heartbeat { 0%,100% { transform:scale(1) } 15% { transform:scale(1.16) } 30% { transform:scale(1) } 45% { transform:scale(1.1) } }
+  .garden { height: 360px; width: min(650px, 100%); margin: 10px auto 0; position: relative; overflow: hidden; }
+  .ground { position:absolute; bottom:0; left:0; width:100%; height:45px; background: radial-gradient(ellipse, #173d25 0%, transparent 70%); }
+  .flower { position:absolute; bottom:24px; width:110px; height:270px; transform-origin:bottom center; animation:sway 4s ease-in-out infinite alternate; }
+  .flower:nth-child(2) { left:18%; transform:scale(.78); animation-delay:-1.2s; }
+  .flower:nth-child(3) { left:42%; transform:scale(1.08); animation-delay:-2s; }
+  .flower:nth-child(4) { right:16%; transform:scale(.88); animation-delay:-.5s; }
+  @keyframes sway { from { rotate:-4deg } to { rotate:4deg } }
+  .stem { position:absolute; bottom:0; left:53px; width:7px; height:175px; border-radius:10px; background:linear-gradient(90deg,#176d3c,#58d66b,#14552f); box-shadow:0 0 12px #31b85b; }
+  .leaf { position:absolute; bottom:70px; left:23px; width:45px; height:22px; background:linear-gradient(135deg,#61e875,#14753c); border-radius:100% 0 100% 0; transform:rotate(20deg); }
+  .leaf.right { left:54px; bottom:112px; transform:scaleX(-1) rotate(20deg); }
+  .petals { position:absolute; left:17px; top:28px; width:76px; height:76px; }
+  .petal { position:absolute; left:27px; top:0; width:23px; height:43px; border-radius:70% 70% 45% 45%; transform-origin:50% 38px; background:linear-gradient(180deg,#ffd5ec,#ff69b4 65%,#e52b8b); box-shadow:0 0 13px #ff55ae; }
+  .petal:nth-child(1){transform:rotate(0deg)} .petal:nth-child(2){transform:rotate(45deg)} .petal:nth-child(3){transform:rotate(90deg)} .petal:nth-child(4){transform:rotate(135deg)} .petal:nth-child(5){transform:rotate(180deg)} .petal:nth-child(6){transform:rotate(225deg)} .petal:nth-child(7){transform:rotate(270deg)} .petal:nth-child(8){transform:rotate(315deg)}
+  .center { position:absolute; left:29px; top:29px; width:19px; height:19px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff6b0,#ffc83d 65%,#d87a18); box-shadow:0 0 14px #ffd45c; }
+  .closing { max-width:650px; margin:5px auto 0; color:#f9d8eb; font-size:1.1rem; line-height:1.8; }
+  .signature { color:#ff91c9; margin-top:20px; font-size:1.2rem; text-shadow:0 0 12px #ed4aa7; }
+  @keyframes appear { from { opacity:0; transform:translateY(18px) } to {opacity:1; transform:translateY(0)} }
+  @media (max-width:480px) { .garden{height:300px} .flower{transform:scale(.75)} .flower:nth-child(2){left:5%} .flower:nth-child(3){left:37%;transform:scale(.9)} .flower:nth-child(4){right:4%;transform:scale(.72)} }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+  <section class="intro" id="intro">
+    <h1>PERDÓN</h1>
+    <div class="small">PARA UNA MUJER MARAVILLOSA</div>
+    <p class="lead">Tengo algo que quiero decirte desde el corazón...</p>
+    <button id="open">ABRIR MI MENSAJE ♡</button>
+  </section>
+
+  <section id="gift">
+    <p class="message">
+      Perdón por las veces en que te hice sentir mal.<br>
+      Quiero que sepas que te amo muchísimo y que eres una mujer maravillosa.<br>
+      Haría todo lo que esté en mis manos para demostrarte cuánto me importas.
+    </p>
+    <div class="heart">❤️</div>
+    <div class="garden" aria-label="Flores rosas animadas">
+      <div class="flower"><div class="stem"></div><div class="leaf"></div><div class="leaf right"></div><div class="petals"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div></div>
+      <div class="flower"><div class="stem"></div><div class="leaf"></div><div class="leaf right"></div><div class="petals"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div></div>
+      <div class="flower"><div class="stem"></div><div class="leaf"></div><div class="leaf right"></div><div class="petals"><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i></div></div>
+      <div class="ground"></div>
+    </div>
+    <p class="closing">
+      Desde que llegaste, haces que mi vida tenga color incluso en los días grises.
+      No quiero quedarme solamente en palabras: quiero demostrarte con hechos,
+      con paciencia y con cariño lo mucho que significas para mí.
+    </p>
+    <div class="signature">Te amo muchísimo. ♡</div>
+  </section>
+</main>
+<script>
+  const stars = document.getElementById('stars');
+  for (let i=0; i<95; i++) {
+    const s=document.createElement('span'); s.className='star';
+    s.style.left=(Math.random()*100)+'%'; s.style.top=(Math.random()*100)+'%';
+    s.style.animationDelay=(Math.random()*4)+'s';
+    s.style.animationDuration=(2+Math.random()*3)+'s';
+    stars.appendChild(s);
+  }
+  document.getElementById('open').addEventListener('click', () => {
+    document.getElementById('intro').style.display='none';
+    document.getElementById('gift').classList.add('show');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+</script>
+</body>
+</html>
